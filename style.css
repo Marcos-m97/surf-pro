@@ -1,0 +1,136 @@
+/* =====================================================
+   Base & Design Tokens
+   ===================================================== */
+:root{
+  --bg: #0f1220;       
+  --bg-soft:#12162a;      
+  --card:#171b31;         
+  --primary:#60a5fa;       
+  --primary-600:#3b82f6;  
+  --text:#e6e8f0;        
+  --muted:#b3b8d0;         
+  --warning:#fbbf24;       
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --maxw: 1100px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,.18), transparent),
+              radial-gradient(800px 400px at 10% -10%, rgba(96,165,250,.12), transparent),
+              var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+
+.container{width: min(100%, var(--maxw)); margin:0 auto; padding:0 20px}
+
+/* =====================================================
+   Navbar (Flexbox)
+   ===================================================== */
+header{ position:sticky; top:0; z-index:50; background:rgba(15,18,32,.75); backdrop-filter: blur(8px); border-bottom:1px solid rgba(255,255,255,.06); }
+.nav{display:flex; align-items:center; justify-content:space-between; min-height:64px}
+.brand{display:flex; align-items:center; gap:12px}
+.brand .logo{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--primary-600), #22c55e)}
+.brand strong{font-weight:800; letter-spacing:.4px}
+
+.nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0}
+.nav a{padding:10px 12px; border-radius:10px; color:var(--muted)}
+.nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+
+.cta-small{padding:10px 14px; background:var(--primary-600); color:#0b1220; border-radius:12px; font-weight:700}
+
+/* =====================================================
+   Faixa 1 – Hero (Flexbox)
+   ===================================================== */
+.hero{padding:64px 0 32px; border-bottom:1px solid rgba(255,255,255,.06)}
+.hero-wrap{display:flex; gap:28px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.hero-text{flex:1 1 520px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:var(--muted); font-size:12px}
+.eyebrow .dot{width:8px; height:8px; border-radius:999px; background:var(--warning)}
+.hero h1{font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin:16px 0}
+.hero p{color:var(--muted); font-size: clamp(15px, 2vw, 18px)}
+.hero-ctas{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 18px; border-radius:14px; font-weight:700}
+.btn-primary{background:var(--primary); color:#0b1220}
+.btn-outline{border:1px solid rgba(255,255,255,.18); color:var(--text)}
+.btn:hover{transform: translateY(-1px)}
+
+.hero-card{flex:1 1 340px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+.hero-card h3{margin:0 0 10px; font-size:18px}
+.hero-stats{display:flex; gap:16px; flex-wrap:wrap; margin-top:16px}
+.stat{flex:1 1 120px; background:#0f1426; border:1px solid rgba(255,255,255,.06); padding:14px; border-radius:12px; text-align:center}
+.stat strong{font-size:22px}
+.stat span{display:block; color:var(--muted); font-size:12px}
+
+/* =====================================================
+   Faixa 2 – Sobre
+   ===================================================== */
+section{scroll-margin-top:80px}
+.section{padding:60px 0}
+.section h2{font-size: clamp(22px, 4vw, 34px); margin:0 0 10px}
+.section p.lead{color:var(--muted); margin:0 0 22px}
+
+.about{display:flex; gap:28px; align-items:stretch; flex-wrap:wrap}
+.about .card{flex:1 1 300px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:22px}
+.list{display:flex; flex-direction:column; gap:10px; margin:12px 0 0; padding:0; list-style:none}
+.list li{display:flex; align-items:flex-start; gap:10px}
+.badge{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:8px; background:rgba(96,165,250,.18); color:var(--primary)}
+
+/* =====================================================
+   Faixa 3 – Serviços (cards com Flexbox)
+   ===================================================== */
+.cards{display:flex; gap:18px; flex-wrap:wrap}
+.card{flex:1 1 280px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:22px}
+.card h3{margin:0 0 12px}
+.price{font-size:22px; font-weight:800}
+.tag{display:inline-block; margin-left:8px; padding:4px 8px; border-radius:999px; font-size:12px; color:#0b1220; background:var(--primary)}
+
+/* =====================================================
+   Faixa 4 – Benefícios
+   ===================================================== */
+.benefits{display:flex; gap:18px; flex-wrap:wrap}
+.benefit{flex:1 1 240px; background:linear-gradient(180deg, rgba(96,165,250,.12), rgba(96,165,250,0)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px}
+.benefit h4{margin:10px 0 8px}
+.benefit p{color:var(--muted); font-size:14px}
+
+/* =====================================================
+   Faixa 5 – Depoimentos
+   ===================================================== */
+.testi-wrap{display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px}
+.testi{flex:0 0 320px; scroll-snap-align:start; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:18px}
+.testi .who{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.avatar{width:40px; height:40px; border-radius:999px; background:linear-gradient(135deg, #60a5fa, #3b82f6)}
+.stars{color:#f59e0b}
+
+/* =====================================================
+   Faixa 6 – Contato (formulário)
+   ===================================================== */
+.contact{display:flex; gap:28px; flex-wrap:wrap}
+form{flex:1 1 420px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:22px}
+.form-row{display:flex; gap:12px; flex-wrap:wrap}
+label{display:block; font-size:14px; color:var(--muted); margin:10px 0 6px}
+input, select, textarea{ width:100%; padding:14px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#0f1426; color:var(--text); }
+textarea{min-height:120px; resize:vertical}
+.map{flex:1 1 300px; min-height:320px; background:radial-gradient(280px 120px at 20% 10%, rgba(96,165,250,.22), transparent), #0e1424; border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px}
+.map small{color:var(--muted)}
+
+/* =====================================================
+   Footer
+   ===================================================== */
+footer{border-top:1px solid rgba(255,255,255,.06); margin-top:40px}
+.footer{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding:22px 0}
+.social{display:flex; gap:10px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted)}
+
+/* =====================================================
+   Responsividade
+   ===================================================== */
+@media (max-width: 900px){ .hero{padding:48px 0 24px} }
+@media (max-width: 640px){ .nav ul{display:none} .hero-wrap{flex-direction:column} .footer{flex-direction:column; align-items:flex-start} }
